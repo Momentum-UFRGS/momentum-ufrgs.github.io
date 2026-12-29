@@ -232,8 +232,8 @@ footer button{border:1.5px solid var(--line);background:var(--card);border-radiu
 footer p{max-width:70ch}
 .cred{border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
 .cred a{color:var(--ink);font-weight:600}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;max-width:min(560px,92vw);font-size:15px;transition:transform .25s;z-index:30;box-shadow:0 8px 30px #0005}
-.toast.on{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;max-width:min(560px,92vw);font-size:15px;transition:transform .25s,visibility .25s;visibility:hidden;z-index:30;;box-shadow:0 8px 30px #0005}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
 .dlg{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
 .dlg.on{display:flex}
 .dlg div{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;max-width:440px}
