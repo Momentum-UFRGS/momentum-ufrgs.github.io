@@ -21,6 +21,7 @@ O que você marca no Momentum fica salvo automaticamente no navegador que você 
 
 Por isso:
 
-Outro aparelho ou navegador: você começa do zero.
-Limpeza de dados: se você limpar os dados de navegação ou usar uma aba anônima, as marcações se perdem.
+- Outro aparelho ou navegador: você começa do zero.
+- Limpeza de dados: se você limpar os dados de navegação ou usar uma aba anônima, as marcações se perdem.
+
 Para levar o progresso para outro aparelho, ou só guardar uma cópia, toque em Exportar progresso, no fim da página. No outro aparelho, toque em Importar progresso e escolha o arquivo. Vale exportar de vez em quando, principalmente depois de montar a grade do semestre.
