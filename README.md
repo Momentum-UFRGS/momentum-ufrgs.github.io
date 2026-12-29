@@ -1,27 +1,27 @@
-# momentum
-Uma ferramenta para auxiliar alunos na organização do curso de Licenciatura em Física.
+# Momentum
 
-Como funciona
+**A ferramenta do quase físico.** Checklist de disciplinas e montador de grade da Licenciatura em Física da UFRGS.
 
-Checklist: marque as cadeiras que você já fez e as que está cursando. A ferramenta mostra seu progresso no curso e quais cadeiras ficam liberadas pelos pré-requisitos cumpridos.
+Acesse: **https://marcuskronb.github.io/momentum/**
 
-Grade do semestre: as cadeiras marcadas como "cursando" aparecem aqui, e você monta a grade escolhendo a turma de cada uma. A ferramenta avisa quando duas turmas chocam ou quando não sobra tempo para trocar de campus. A grade pronta pode ser exportada como imagem ou como arquivo .ics, para adicionar à agenda do celular ou ao Google Agenda.
+## O que dá para fazer
 
-Simular próximo: monte grades de teste para o semestre seguinte, considerando que você será aprovado nas cadeiras que está cursando. É parecido com a "Grade de horários" do Portal do Aluno, mas considera todas as turmas de cada cadeira, e não só as oferecidas para o grupo de matrícula da Licenciatura.
+- **Checklist:** marque as cadeiras feitas e as que está cursando. Veja seu progresso no curso e quais cadeiras ficam liberadas pelos pré-requisitos.
+- **Grade do semestre:** escolha entre as cadeiras que você pode cursar e monte a grade com as turmas de cada uma. A ferramenta avisa sobre choques de horário e sobre falta de tempo para trocar de campus. Exporte a grade como imagem ou para a agenda (`.ics`).
+- **Simular próximo:** teste grades do semestre seguinte, considerando que você será aprovado nas cadeiras que está cursando.
 
-Atenção aos horários
+## Atenção
 
-O Momentum usa como referência os "Horários e vagas por departamento" de 2026/1 e 2026/2, disponíveis no Portal do Aluno. Os horários de cada novo semestre podem mudar.
+Os horários usados são os "Horários e vagas por departamento" de **2026/1 e 2026/2**, do Portal do Aluno da UFRGS, como referência. Podem mudar a cada semestre e podem conter erros. **Sempre confira no Portal do Aluno** antes de se matricular.
 
-Além disso, foram analisadas (por humano e por IA) dezenas de páginas de horários e turmas de vários departamentos. Ou seja, pode haver erros. Depois de montar sua grade, sempre confira no Portal do Aluno se as turmas e os horários estão corretos. Se encontrar alguma falha, me avise, para eu corrigir.
+O progresso fica salvo no navegador de cada pessoa. Para levar a outro aparelho, use **Exportar progresso** e **Importar progresso**, no fim da página.
 
-Onde fica salvo o seu progresso
+## Erros e sugestões
 
-O que você marca no Momentum fica salvo automaticamente no navegador que você está usando. Não precisa de conta nem de login, e ninguém mais vê os seus dados, nem eu.
+Encontrou algum problema ou tem uma ideia? [Relate aqui](https://github.com/marcuskronb/momentum/issues).
 
-Por isso:
+## Licença
 
-- Outro aparelho ou navegador: você começa do zero.
-- Limpeza de dados: se você limpar os dados de navegação ou usar uma aba anônima, as marcações se perdem.
+© 2026 Marcus Kronbauer. Este projeto está sob a licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Você pode copiar e adaptar, desde que dê crédito, não use comercialmente e mantenha a mesma licença.
 
-Para levar o progresso para outro aparelho, ou só guardar uma cópia, toque em Exportar progresso, no fim da página. No outro aparelho, toque em Importar progresso e escolha o arquivo. Vale exportar de vez em quando, principalmente depois de montar a grade do semestre.
+Se fizer uma versão própria, peço que use **outro nome** e indique o link deste repositório como original.
