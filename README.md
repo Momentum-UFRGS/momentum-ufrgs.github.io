@@ -2,7 +2,7 @@
 
 **A ferramenta do quase físico.** Checklist de disciplinas e montador de grade da Licenciatura em Física da UFRGS.
 
-Acesse: **https://marcuskronb.github.io/momentum/**
+Acesse: **https://momentum-ufrgs.github.io/**
 
 ## O que dá para fazer
 
@@ -18,7 +18,7 @@ O progresso fica salvo no navegador de cada pessoa. Para levar a outro aparelho,
 
 ## Erros e sugestões
 
-Encontrou algum problema ou tem uma ideia? [Relate aqui](https://github.com/marcuskronb/momentum/issues).
+Encontrou algum problema ou tem uma ideia? [Relate aqui](https://github.com/Momentum-UFRGS/momentum-ufrgs.github.io/issues).
 
 ## Licença
 

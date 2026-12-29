@@ -13,17 +13,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Momentum">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:url" content="https://marcuskronb.github.io/momentum/">
+<meta property="og:url" content="https://momentum-ufrgs.github.io/">
 <meta property="og:title" content="Momentum: a ferramenta do quase físico">
 <meta property="og:description" content="Checklist de disciplinas e montador de grade da Licenciatura em Física da UFRGS.">
-<meta property="og:image" content="https://marcuskronb.github.io/momentum/preview.jpg">
-<meta property="og:image:secure_url" content="https://marcuskronb.github.io/momentum/preview.jpg">
+<meta property="og:image" content="https://momentum-ufrgs.github.io/preview.jpg">
+<meta property="og:image:secure_url" content="https://momentum-ufrgs.github.io/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Momentum: checklist e grade da Licenciatura em Física">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://marcuskronb.github.io/momentum/preview.jpg">
+<meta name="twitter:image" content="https://momentum-ufrgs.github.io/preview.jpg">
 <meta name="claude:search" content="Momentum: checklist interativo das disciplinas da Licenciatura em Física da UFRGS, por etapa, que mostra o que fica liberado pelos pré-requisitos. Inclui um montador de grade horária: as disciplinas disponíveis flutuam em balões e são arrastadas para uma tabela semanal que mostra em quais turmas cada uma encaixa. Também exporta a grade como imagem ou para a agenda.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ h1{font-weight:800;font-size:clamp(40px,8vw,60px);letter-spacing:-.01em}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header class="wrap">
-  <a class="contato" href="https://github.com/marcuskronb/momentum/issues" target="_blank" rel="noopener">Contato: erros e sugestões</a>
+  <a class="contato" href="https://github.com/Momentum-UFRGS/momentum-ufrgs.github.io/issues" target="_blank" rel="noopener">Clique para entrar em contato pelo GitHub</a>
   <h1>Momentum</h1>
   <p class="kick">Checklist e grade da Licenciatura em Física · UFRGS</p>
   <p class="sub">Marque o que já fez, veja o que fica liberado e monte a grade de cada semestre. O que você marca fica salvo só para você.</p>
@@ -242,14 +242,14 @@ footer p{max-width:70ch}
 .dlg .ok{background:var(--claret);color:#fff}.dlg .no{background:var(--line)}
 </style>
 <footer class="wrap">
-  <p>Encontrou um erro ou tem uma sugestão? <a href="https://github.com/marcuskronb/momentum/issues" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">Relate o erro ou deixe sua sugestão no GitHub</a>.</p>
+  <p>Encontrou um erro ou tem uma sugestão? <a href="https://github.com/Momentum-UFRGS/momentum-ufrgs.github.io/issues" target="_blank" rel="noopener" style="color:var(--ink);font-weight:600">Relate o erro ou deixe sua sugestão no GitHub</a>.</p>
   <p id="save">Carregando seu progresso…</p>
   <button id="btnExp">Exportar progresso</button>
   <button id="btnImp">Importar progresso</button>
   <input type="file" id="arqImp" accept=".json,application/json" hidden>
   <button id="btnReset">Desmarcar tudo</button>
   <p>Pré-requisitos e créditos do currículo da Licenciatura em Física (versão 2023/1). Créditos mínimos contam só os obrigatórios feitos. A quebra de pré-requisito não entra na conta. O TCC conta 0 crédito (120 h) e não tem horário fixo. Os 6 créditos complementares vêm de atividades, fora desta lista. O progresso fica salvo neste navegador: para levar a outro aparelho, use Exportar progresso e depois Importar progresso no outro. Na grade, uma turma só encaixa se sobrar pelo menos 1 hora para trocar entre os campi do Vale e do Centro.</p>
-  <p class="cred">© 2026 Marcus Kronbauer · <a href="https://github.com/marcuskronb/momentum" target="_blank" rel="noopener">Momentum</a> · Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: pode copiar e adaptar, dando crédito, sem uso comercial e mantendo a mesma licença.</p>
+  <p class="cred">© 2026 Marcus Kronbauer · <a href="https://github.com/Momentum-UFRGS/momentum-ufrgs.github.io" target="_blank" rel="noopener">Momentum</a> · Licença <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>: pode copiar e adaptar, dando crédito, sem uso comercial e mantendo a mesma licença.</p>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="dlg" id="txtDlg"><div style="max-width:min(640px,94vw)"><p id="txtMsg"></p><textarea class="txtout" id="txtOut" readonly></textarea><button class="ok" id="txtCopiar">Copiar</button><button class="no" id="txtFechar">Fechar</button></div></div>
@@ -500,7 +500,7 @@ function desenharGrade(){
     y+=34;
   }
   x.fillStyle='#efc9bf'; x.fillRect(30,H2-56,W-60,1);
-  x.fillStyle='#6e625e'; x.font=font(400,16); x.fillText('Feito no Momentum · marcuskronb.github.io/momentum',30,H2-26);
+  x.fillStyle='#6e625e'; x.font=font(400,16); x.fillText('Feito no Momentum · momentum-ufrgs.github.io',30,H2-26);
   x.textAlign='right'; x.fillText('© Marcus Kronbauer · CC BY-NC-SA 4.0',W-30,H2-26); x.textAlign='left';
   return cv;
 }
@@ -537,7 +537,7 @@ function gerarIcs(){
     const lugar=m[3]==='C'?'UFRGS - Campus Centro':m[3]==='E'?'Ensino a distância':'UFRGS - Campus do Vale';
     L.push('BEGIN:VEVENT',`UID:${c}-${t.replace(/[^A-Za-z0-9]/g,'')}-${m[0]}-${m[1]}-${ini}@momentum`,`DTSTAMP:${agora}`,
       `DTSTART;TZID=America/Sao_Paulo:${loc(d,m[1])}`,`DTEND;TZID=America/Sao_Paulo:${loc(d,m[2])}`,`RRULE:FREQ=WEEKLY;UNTIL=${z(until)}`,
-      `SUMMARY:${tx(BY[c].nome)}`,`LOCATION:${tx(lugar)}`,`DESCRIPTION:${tx(`${c} · turma ${t} · Gerado pelo Momentum: marcuskronb.github.io/momentum`)}`,'END:VEVENT'); n++;
+      `SUMMARY:${tx(BY[c].nome)}`,`LOCATION:${tx(lugar)}`,`DESCRIPTION:${tx(`${c} · turma ${t} · Gerado pelo Momentum: momentum-ufrgs.github.io`)}`,'END:VEVENT'); n++;
   }
   L.push('END:VCALENDAR');
   return n ? L.join('\r\n')+'\r\n' : null;
