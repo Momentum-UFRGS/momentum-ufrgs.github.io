@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momentum: Licenciatura em Física</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2E7F93">
+<meta name="description" content="Checklist de disciplinas e montador de grade da Licenciatura em Física da UFRGS.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Momentum">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://marcuskronb.github.io/momentum/">
+<meta property="og:title" content="Momentum: Licenciatura em Física">
+<meta property="og:description" content="Checklist de disciplinas e montador de grade da Licenciatura em Física da UFRGS.">
+<meta property="og:image" content="https://marcuskronb.github.io/momentum/preview.jpg">
+<meta property="og:image:secure_url" content="https://marcuskronb.github.io/momentum/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="Momentum: checklist e grade da Licenciatura em Física">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://marcuskronb.github.io/momentum/preview.jpg">
+<meta name="claude:search" content="Momentum: checklist interativo das disciplinas da Licenciatura em Física da UFRGS, por etapa, que mostra o que fica liberado pelos pré-requisitos. Inclui um montador de grade horária: as disciplinas disponíveis flutuam em balões e são arrastadas para uma tabela semanal que mostra em quais turmas cada uma encaixa. A grade do semestre atual fica fixa no topo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--card:light-dark(#fff6f3,#2a201c);--ink:light-dark(#1a1817,#f3e8e4);--mute:light-dark(#6e625e,#a8988f);--line:light-dark(#efc9bf,#45352f);--teal:light-dark(#0d7680,#3fb4bd);--claret:light-dark(#990f3d,#e45a86);--tealbg:light-dark(#d3ecec,#173a3c);--clbg:light-dark(#f7d3dd,#47202d);--grid:light-dark(#ffffff,#221a17);--ok:light-dark(#1f9d55,#3ddc84);--cur:light-dark(#a87800,#ffcf33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+html{scroll-padding-top:12px}
+</style>
+</div>
+
+<style>
+header.wrap{padding-top:76px;padding-bottom:14px}
+h1{font-weight:800;font-size:clamp(40px,8vw,60px);letter-spacing:-.01em}
+.kick{margin:6px 0 0;font-size:18px;font-weight:600}
+.sub{color:var(--mute);margin:8px 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{border:0;border-radius:999px;padding:0 18px;min-height:44px;font-weight:600;background:var(--card)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header class="wrap">
+  <h1>Momentum</h1>
+  <p class="kick">Checklist e grade da Licenciatura em Física · UFRGS</p>
+  <p class="sub">Marque o que já fez, veja o que fica liberado e monte a grade de cada semestre. O que você marca fica salvo só para você.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="checklist" aria-selected="true">Checklist</button>
+    <button class="tab" role="tab" data-tab="grade" aria-selected="false">Grade do semestre</button>
+    <button class="tab" role="tab" data-tab="simular" aria-selected="false">Simular próximo</button>
+  </nav>
+</header>
+
+<style>
+.bar{height:16px;border-radius:8px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .f{background:#3ddc84}.bar .c{background:#ffcf33}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 18px}
+.stat{background:var(--card);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+.stat.t b{color:var(--ok)}.stat.cl b{color:var(--cur)}
+.next{background:var(--card);border-radius:12px;padding:16px;margin-bottom:18px;border-left:6px solid var(--ink)}
+.next h2{font-size:22px;font-weight:800}
+.next p{margin:6px 0 10px;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:hsl(var(--h) 52% var(--l,38%));color:#fff;border:0;border-left:8px solid #fff;border-radius:999px;padding:8px 14px 8px 12px;font-size:14px;font-weight:600;min-height:40px;text-align:left}
+.chip small{color:#ffffffc8;font-weight:400}
+.chip.new{outline:3px solid var(--ink);outline-offset:2px}
+.sw{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px}
+.sw input{width:22px;height:22px;accent-color:#e0a800}
+.empty{color:var(--mute);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.f-btn{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.f-btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 200px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;font:inherit;font-size:16px;color:var(--ink)}
+.etapa{margin-bottom:22px}
+.etapa h3{font-size:20px;font-weight:800;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.etapa h3 span{font-size:14px;font-weight:400;color:var(--mute)}
+.row{background:hsl(var(--h) 52% var(--l,38%));color:#fff;border-radius:12px;padding:12px 14px 12px 12px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:center;border-left:12px solid #0000;scroll-margin-top:12px}
+.row.feita{border-left-color:#3ddc84}.row.curs{border-left-color:#ffcf33}.row.disp{border-left-color:#fff}
+.row.bloq{filter:saturate(.3);opacity:.88}
+.row .meta{color:#ffffffd0}
+.slg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin:0 0 14px}
+.slg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:1px solid var(--line)}
+.row.flash{animation:fl 1.4s}
+@keyframes fl{0%{box-shadow:0 0 0 4px var(--teal)}100%{box-shadow:0 0 0 0 transparent}}
+.nm{font-weight:600}
+.meta{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tag.d{background:#fff;color:#1a1817}.tag.f{background:#3ddc84;color:#06240f}.tag.c{background:#ffcf33;color:#2a2000}
+.pre{font-size:13px;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 6px}
+.pre em{font-style:normal;border-radius:5px;padding:0 6px;background:#0000003a;color:#fff}
+.pre em.ok{background:#ffffff40}
+.seg{display:flex;border:1.5px solid #ffffff80;border-radius:10px;overflow:hidden;background:#00000024}
+.seg button{border:0;background:transparent;color:#fff;padding:0 12px;min-height:44px;font-size:14px}
+.seg button+button{border-left:1.5px solid #ffffff80}
+.seg button[aria-pressed=true][data-s=nao]{background:#ffffff40;font-weight:600}
+.seg button[aria-pressed=true][data-s=curs]{background:#ffcf33;color:#2a2000;font-weight:600}
+.seg button[aria-pressed=true][data-s=feita]{background:#3ddc84;color:#06240f;font-weight:600}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.seg{width:100%}.seg button{flex:1}}
+</style>
+<section class="wrap" id="v-checklist">
+  <div class="bar" aria-hidden="true"><i class="f" id="barF"></i><i class="c" id="barC"></i></div>
+  <div class="stats">
+    <div class="stat t"><b id="sFeitos">0</b><span>de 212 créditos obrigatórios feitos</span></div>
+    <div class="stat cl"><b id="sCurs">0</b><span>créditos cursando agora</span></div>
+    <div class="stat"><b id="sDisp">0</b><span>disciplinas que você pode cursar</span></div>
+    <div class="stat"><b id="sFalta">0</b><span>disciplinas que faltam</span></div>
+  </div>
+  <div class="next">
+    <h2 id="nextTitle">Você pode cursar agora</h2>
+    <p id="nextHint"></p>
+    <div class="chips" id="nextList"></div>
+    <label class="sw"><input type="checkbox" id="plan"> Simular o próximo semestre (contar as que estou cursando como aprovadas)</label>
+  </div>
+  <div class="tools" role="toolbar" aria-label="Filtros">
+    <button class="f-btn" data-f="todas" aria-pressed="true">Todas</button>
+    <button class="f-btn" data-f="disp" aria-pressed="false">Posso cursar</button>
+    <button class="f-btn" data-f="curs" aria-pressed="false">Cursando</button>
+    <button class="f-btn" data-f="feita" aria-pressed="false">Feitas</button>
+    <button class="f-btn" data-f="bloq" aria-pressed="false">Bloqueadas</button>
+    <input class="search" id="busca" type="search" placeholder="Buscar nome ou código" aria-label="Buscar disciplina">
+  </div>
+  <div class="slg"><span><i style="background:hsl(192 52% 38%)"></i>Física</span><span><i style="background:hsl(24 52% 38%)"></i>Matemática</span><span><i style="background:hsl(338 52% 38%)"></i>Educação</span><span><i style="background:hsl(255 52% 38%)"></i>Astronomia</span><span>Faixa à esquerda:</span><span><i style="background:#3ddc84"></i>feita</span><span><i style="background:#ffcf33"></i>cursando</span><span><i style="background:#fff"></i>pode cursar</span><span>apagada: bloqueada</span></div>
+  <div id="lista"></div>
+</section>
+
+<style>
+.gcard{background:var(--card);border-radius:14px;padding:16px;margin-bottom:20px}
+.ghead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ghead h2{font-size:24px;font-weight:800}
+.ghead p{margin:4px 0 0;color:var(--mute);font-size:14px;flex-basis:100%}
+.semsel{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:15px}
+.tray{display:flex;flex-wrap:wrap;gap:10px;padding:12px 2px 14px;min-height:30px}
+.bal{--h:200;touch-action:none;user-select:none;-webkit-user-select:none;border:0;border-radius:999px;padding:8px 14px 8px 12px;min-height:44px;font-size:14px;font-weight:600;color:#fff;background-color:hsl(var(--h) 55% var(--l,40%));box-shadow:0 6px 14px hsl(var(--h) 40% 30% / .35);animation:bob 3.2s ease-in-out infinite;animation-delay:calc(var(--i) * -.4s)}
+.bal small{font-weight:400;opacity:.85;margin-left:4px}
+.bal.pode{box-shadow:inset 0 0 0 2.5px #fff,0 6px 14px hsl(var(--h) 40% 30% / .35);background-color:hsl(var(--h) 45% 50%);outline:2px dashed hsl(var(--h) 52% 38%);outline-offset:2px}
+.bal.pode[aria-pressed=true]{outline:3px solid var(--ink)}
+.tg{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;min-height:44px;cursor:pointer;flex-basis:100%}
+.tg input{position:absolute;opacity:0;width:1px;height:1px}
+.tg span{width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.tg span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.tg input:checked+span{background:var(--teal)}
+.tg input:checked+span::after{transform:translateX(20px)}
+.tg input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.bal.trava{padding-right:24px;background-image:linear-gradient(90deg,transparent calc(100% - 11px),#d9c2ff 0)}
+.bal[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px;animation:none}
+.bal.nofit{filter:saturate(.25);opacity:.8}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.clone{position:fixed;z-index:20;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);animation:none}
+.legend{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.gwrap{overflow-x:auto}
+.grid{display:grid;grid-template-columns:34px repeat(var(--n),minmax(48px,1fr));background:var(--grid);border-radius:10px;padding:0 4px 4px 0;min-width:300px}
+.dh{font-size:12px;font-weight:600;text-align:center;padding:6px 0;color:var(--mute)}
+.axis{position:relative}
+.axis span{position:absolute;right:4px;font-size:11px;color:var(--mute);transform:translateY(-50%)}
+.col{position:relative;border-left:1px solid var(--line);background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% calc(60px * var(--k));background-position:0 calc(30px * var(--k))}
+.blk,.gh{position:absolute;left:2px;right:2px;border-radius:6px;font-size:11px;line-height:1.15;padding:3px 4px;overflow:hidden;border:0;text-align:left}
+.blk{background:hsl(var(--h) 55% var(--l,40%));color:#fff;font-weight:600}
+.blk.trava{box-shadow:inset -6px 0 0 #d9c2ff}
+.bb{position:absolute;left:2px;right:2px;border-radius:6px;font-size:10px;line-height:1.1;padding:2px 4px;overflow:hidden;text-align:left;background:transparent;border:2px dotted hsl(var(--h) 55% var(--l,40%));color:var(--ink);z-index:1;opacity:.9}
+.trc{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:3}
+.trc span{font-size:10px;line-height:1.1;font-weight:600;background:var(--ink);color:var(--bg);border-radius:6px;padding:1px 4px;text-align:center}
+.optw{display:flex;gap:6px}.optw .opt{flex:1}
+.bbtn{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.bbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.libera{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.blk small{display:block;font-weight:400;opacity:.9}
+.blk.on{outline:2px solid var(--ink);outline-offset:1px}
+.gh{background:color-mix(in srgb,var(--teal) 18%,transparent);border:2px dashed var(--teal);color:var(--ink);font-weight:600;z-index:2}
+.gh.bad{background:color-mix(in srgb,var(--claret) 14%,transparent);border-color:var(--claret);opacity:.85}
+.gh.hov{background:var(--teal);color:#fff;border-style:solid}
+.gh.bad.hov{background:var(--claret)}
+.selb{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.selb h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;min-height:44px;text-align:left;font-size:14px}
+.opt b{font-weight:800}
+.opt em{font-style:normal;font-size:13px;color:var(--teal);font-weight:600;white-space:nowrap}
+.opt.bad em{color:var(--claret)}
+.opt.cur{border-color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.act{border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--line);font-weight:600}
+.act.p{background:var(--claret);color:#fff}
+.gst{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
+.gst b{color:var(--ink);font-size:18px;font-weight:800}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.agenda{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.agenda h3{font-size:18px;font-weight:800}
+.agenda p{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+.dts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.dts label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.dts input{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:inherit;font-size:16px}
+.txtout{width:100%;min-height:160px;font:13px/1.4 monospace;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+</style>
+<section class="wrap" id="v-grade" hidden>
+  <div class="gcard"><div id="slotAtual"><div data-gr="atual"></div></div></div>
+  <p class="note">Os horários são os de 2026, como referência: confira a oferta real de cada semestre.</p>
+</section>
+
+<section class="wrap" id="v-simular" hidden>
+  <div class="gcard">
+    <div data-gr="plano"></div>
+  </div>
+  <p class="note">Aqui você testa grades do semestre seguinte, considerando que passará nas que está cursando. Nada do que você faz aqui muda o checklist, até você tocar em “Começar este semestre”. Os horários são os de 2026, como referência.</p>
+</section>
+
+<style>
+footer{padding:10px 0 60px;font-size:14px;color:var(--mute)}
+footer button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px;min-height:44px;margin:4px 8px 4px 0}
+footer p{max-width:70ch}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;max-width:min(560px,92vw);font-size:15px;transition:transform .25s;z-index:30;box-shadow:0 8px 30px #0005}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.dlg{position:fixed;inset:0;background:#0007;display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.dlg.on{display:flex}
+.dlg div{background:var(--card);color:var(--ink);border-radius:14px;padding:20px;max-width:440px}
+.dlg p{margin:0 0 14px}
+.dlg button{border:0;border-radius:10px;min-height:44px;padding:0 16px;margin-right:8px}
+.dlg .ok{background:var(--claret);color:#fff}.dlg .no{background:var(--line)}
+</style>
+<footer class="wrap">
+  <p id="save">Carregando seu progresso…</p>
+  <button id="btnExp">Exportar progresso</button>
+  <button id="btnImp">Importar progresso</button>
+  <input type="file" id="arqImp" accept=".json,application/json" hidden>
+  <button id="btnReset">Desmarcar tudo</button>
+  <p>Pré-requisitos e créditos do currículo da Licenciatura em Física (versão 2023/1). Créditos mínimos contam só os obrigatórios feitos. A quebra de pré-requisito não entra na conta. O TCC conta 0 crédito (120 h) e não tem horário fixo. Os 6 créditos complementares vêm de atividades, fora desta lista. O progresso fica salvo neste navegador: para levar a outro aparelho, use Exportar progresso e depois Importar progresso no outro. Na grade, uma turma só encaixa se sobrar pelo menos 1 hora para trocar entre os campi do Vale e do Centro.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="dlg" id="txtDlg"><div style="max-width:min(640px,94vw)"><p id="txtMsg"></p><textarea class="txtout" id="txtOut" readonly></textarea><button class="ok" id="txtCopiar">Copiar</button><button class="no" id="txtFechar">Fechar</button></div></div>
+<div class="dlg" id="imgDlg"><div style="max-width:min(720px,94vw)"><p>Toque e segure a imagem (no celular) ou clique com o botão direito (no computador) para salvar.</p><img id="imgOut" alt="Imagem da grade do semestre" style="width:100%;border-radius:8px;margin-bottom:12px"><button class="no" id="imgFechar">Fechar</button></div></div>
+<div class="dlg" id="dlg"><div><p id="dlgTxt"></p><button class="ok" id="dlgOk">Confirmar</button><button class="no" id="dlgNo">Cancelar</button></div></div>
+
+<script>
+{
+// [código, nome, créditos, etapa, pré-requisitos, créditos mínimos]
+const C = [
+ ['MAT01199','Cálculo - A',4,1,[],0],['EDU01010','Filosofia da Educação I',2,1,[],0],['FIS01068','Introdução à Física',4,1,[],0],
+ ['EDU01005','Sociologia da Educação I - A',2,1,[],0],['FIS01225','Tendências Atuais na Física e no seu Ensino',2,1,[],0],['MAT01191','Vetores e Geometria Analítica',4,1,[],0],
+ ['MAT01355','Álgebra Linear I - A',4,2,['MAT01191','MAT01199'],0],['MAT01204','Cálculo - B',4,2,['MAT01191','MAT01199'],0],
+ ['EDU02437','Docência e Pesquisa: Aula, Método, Educador',4,2,[],18],['FIS01258','Física Experimental I - A',2,2,['FIS01068','MAT01191','MAT01199'],0],
+ ['FIS01257','Física Geral I - A',6,2,['FIS01068','MAT01191','MAT01199'],0],['FIS01062','Políticas Públicas para o Ensino de Física',4,2,[],18],
+ ['MAT01205','Cálculo - C',4,3,['MAT01204'],0],['FIS01260','Física Experimental II - A',2,3,['FIS01257','FIS01258','MAT01204'],0],
+ ['FIS01259','Física Geral II - A',6,3,['FIS01257','FIS01258','MAT01204'],0],['FIS02010','Fundamentos de Astronomia e Astrofísica A',4,3,['FIS01257'],0],
+ ['EDU01013','Intervenção Pedagógica e Necessidades Educativas Especiais',2,3,[],40],['EDU03071','Língua Brasileira de Sinais (Libras)',2,3,[],40],
+ ['MAT01009','Métodos Aplicados de Matemática I',4,3,['MAT01204','MAT01355'],0],
+ ['FIS01262','Física Experimental III - A',2,4,['FIS01259','FIS01260','MAT01205'],0],['FIS01261','Física Geral III - A',6,4,['FIS01259','FIS01260','MAT01205'],0],
+ ['EDU01004','História da Educação: Escolarização Brasileira',2,4,[],0],['FIS01070','Mecânica Clássica para a Licenciatura',4,4,['FIS01259','MAT01009','MAT01205'],0],
+ ['FIS01069','Métodos Computacionais Aplicados à Licenciatura',4,4,['FIS01259','MAT01009','MAT01205'],0],['EDU01022','Psicologia da Educação: a Educação e suas Instituições',2,4,[],0],
+ ['FIS01008','Eletrônica Básica I',4,5,['FIS01261'],0],['FIS01264','Física Experimental IV A',2,5,['FIS01070','FIS01261','FIS01262','MAT01205'],0],
+ ['FIS01263','Física Geral IV - A',6,5,['FIS01070','FIS01261','FIS01262','MAT01205'],0],['FIS01071','Laboratório Didático de Física',4,5,['FIS01261'],0],
+ ['EDU03024','Organização da Escola Básica',2,5,[],0],['FIS01074','Termoestatística para a Licenciatura',4,5,['FIS01259','FIS01260','MAT01205'],0],
+ ['FIS01072','Transposição Didática de Tópicos Especiais em Física Geral I',4,5,['FIS01261'],0],
+ ['FIS01056','A Física do Século XX - A',4,6,['FIS01263','MAT01009','MAT01205'],0],['FIS02004','Ensino de Astronomia',4,6,['FIS01263','FIS02010'],0],
+ ['FIS01052','Laboratório de Física Moderna',3,6,['FIS01263'],0],['FIS01064','Metodologia do Ensino de Física I',4,6,[],45],
+ ['FIS01073','Transposição Didática de Tópicos Especiais em Física Geral II',4,6,['FIS01072','FIS01263'],0],
+ ['FIS01041','Unidades de Conteúdo para o Ensino Médio e/ou Fundamental I',6,6,['FIS01071','FIS01072'],0],
+ ['FIS01057','A Física do Século XX - B',4,7,['FIS01052','FIS01056'],0],['FIS01078','Estágio de Docência em Física I',7,7,['FIS01041','FIS01070'],0],
+ ['FIS01033','História da Física e Epistemologia',4,7,['FIS01073'],0],['FIS01063','Metodologia do Ensino de Física II',4,7,['FIS01064','FIS01071','FIS01072'],0],
+ ['FIS01089','Tecnologia, Sociedade e Ensino de Física I',4,7,['FIS01263','MAT01009','MAT01205'],0],
+ ['FIS01042','Unidades de Conteúdo para o Ensino Médio e/ou Fundamental II',6,7,['FIS01041','FIS01073'],0],
+ ['FIS01079','Estágio de Docência em Física II',8,8,['FIS01064','FIS01078'],0],['FIS01076','Explorando a Matéria: do Átomo à Célula',4,8,[],80],
+ ['FIS02209','História da Astronomia',4,8,['FIS02010'],0],['FIS01090','Tecnologia, Sociedade e Ensino de Física II',4,8,['FIS01089'],0],
+ ['FIS01075','Transposição Didática de Tópicos Especiais em Física Geral III',4,8,['FIS01057','FIS01073'],0],
+ ['FIS01083','Estágio de Docência em Física III',12,9,['FIS01042','FIS01070','FIS01079'],0],['FIS01034','Pesquisa em Ensino de Física',4,9,['FIS01079'],0],
+ ['EDU01014','Psicologia da Educação: Adolescência I',2,9,[],18],['FIS01077','Teoria Eletromagnética para a Licenciatura',4,9,['FIS01263','MAT01009','MAT01205'],0],
+ ['TCC','Trabalho de Conclusão de Curso (120 h)',0,9,['FIS01042','FIS01070','FIS01079'],0]
+].map(([cod,nome,cr,et,pre,min])=>({cod,nome,cr,et,pre,min}));
+const BY = Object.fromEntries(C.map(c=>[c.cod,c]));
+const H = {"odd":{"FIS01261":[["A",[[2,1230,1330,"V"],[4,1230,1330,"V"],[5,1230,1330,"V"]]],["B",[[2,630,730,"V"],[4,630,730,"V"],[6,630,730,"V"]]]],"FIS01262":[["A",[[3,630,730,"V"]]],["B",[[3,1230,1330,"V"]]]],"FIS01070":[["U",[[3,1110,1210,"V"],[5,1110,1210,"V"]]]],"FIS01069":[["U",[[2,1110,1210,"V"],[4,1110,1210,"V"]]]],"FIS01074":[["U",[[2,630,730,"V"],[4,630,730,"V"]]]],"FIS01008":[["U",[[3,510,610,"V"],[5,510,610,"V"]]]],"FIS01264":[["A",[[5,810,910,"V"]]],["B",[[5,1110,1210,"V"]]]],"FIS01263":[["U",[[2,510,610,"V"],[4,510,610,"V"],[6,510,610,"V"]]]],"FIS01071":[["U",[[2,810,910,"V"],[4,810,910,"V"]]]],"FIS01072":[["U",[[3,630,730,"V"],[5,630,730,"V"]]]],"FIS01056":[["U",[[3,1230,1330,"V"],[5,1230,1330,"V"]]]],"FIS01057":[["U",[[2,630,730,"V"],[4,630,730,"V"]]]],"FIS02004":[["U",[[3,1110,1210,"V"],[5,1110,1210,"V"]]]],"FIS01052":[["A",[[3,810,960,"V"]]],["B",[[7,570,720,"V"]]]],"FIS01064":[["U",[[4,1110,1210,"V"],[6,1110,1210,"V"]]]],"FIS01063":[["U",[[3,510,610,"V"],[5,510,610,"V"]]]],"FIS01073":[["U",[[4,1230,1330,"V"],[6,1230,1330,"V"]]]],"FIS01075":[["U",[[6,1110,1310,"V"]]]],"FIS01041":[["U",[[4,1110,1260,"V"],[7,570,720,"V"]]]],"FIS01042":[["U",[[3,870,1020,"V"],[5,870,1020,"V"]]]],"FIS01078":[["U",[[2,810,1010,"V"],[4,810,960,"V"]]]],"FIS01079":[["U",[[3,1110,1310,"V"],[5,1110,1310,"V"]]]],"FIS01083":[["U",[[3,1110,1310,"V"],[5,1110,1310,"V"],[7,510,710,"V"]]]],"FIS01033":[["U",[[3,630,730,"V"],[5,630,730,"V"]]]],"FIS01089":[["U",[[2,510,610,"V"],[4,510,610,"V"]]]],"FIS01090":[["U",[[2,1110,1210,"V"],[4,1110,1210,"V"]]]],"FIS01034":[["U",[[3,810,910,"V"],[5,810,910,"V"]]]],"FIS01077":[["U",[[3,930,1030,"V"],[5,930,1030,"V"]]]],"FIS01076":[["U",[[5,1110,1310,"V"]]]],"FIS01062":[["U",[[2,1230,1330,"V"],[5,1230,1330,"V"]]]],"FIS02209":[["U",[[2,1230,1330,"V"],[4,1230,1330,"V"]]]],"EDU01010":[["A",[[2,810,910,"C"]]],["B",[[2,1110,1210,"C"]]],["C",[[2,1230,1330,"C"]]],["D",[[3,810,910,"C"]]],["E",[[3,1110,1210,"C"]]],["F",[[4,630,730,"C"]]],["G",[[5,510,610,"C"]]]],"EDU01005":[["A",[[2,870,970,"C"]]],["C",[[2,1110,1210,"C"]]],["D",[[3,870,970,"C"]]],["E",[[3,1110,1210,"C"]]],["F",[[5,630,730,"C"]]]],"EDU01004":[["A",[[2,510,610,"C"]]],["B",[[2,930,1030,"C"]]],["C",[[2,1230,1330,"C"]]],["D",[[3,1230,1330,"C"]]],["E",[[4,630,730,"C"]]],["F",[[4,990,1090,"C"]]],["G",[[4,1110,1210,"C"]]],["H",[[5,630,730,"C"]]]],"EDU01022":[["A",[[2,1110,1210,"C"]]],["B",[[5,1110,1210,"C"]]]],"EDU03024":[["C",[[2,1230,1330,"C"]]]],"EDU02437":[["A",[[3,510,710,"C"]]],["B",[[3,1110,1310,"C"]]],["C",[[5,810,1010,"C"]]],["D",[[5,1110,1310,"C"]]]],"EDU01013":[["A",[[2,1110,1210,"C"]]],["C",[[2,1230,1330,"C"]]],["D",[[3,510,610,"C"]]],["E",[[3,630,730,"C"]]],["F",[[3,810,910,"C"]]],["G",[[3,1110,1210,"C"]]],["I",[[4,630,730,"C"]]],["J",[[4,810,910,"C"]]],["K",[[5,630,730,"C"]]]],"EDU03071":[["A3",[[3,510,610,"C"]]],["A4",[[4,510,610,"C"]]],["A6",[[6,510,610,"C"]]],["D2",[[2,630,730,"C"]]],["D3",[[3,630,730,"C"]]],["D4",[[4,630,730,"C"]]],["D5",[[5,630,730,"C"]]],["D6/E6/F6",[[6,630,730,"C"]]],["G2",[[2,810,910,"C"]]],["G4",[[4,810,910,"C"]]],["G5",[[5,810,910,"C"]]],["G6",[[6,810,910,"C"]]],["M2",[[2,990,1090,"C"]]],["M3",[[3,990,1090,"C"]]],["M4",[[4,990,1090,"C"]]],["M5",[[5,990,1090,"C"]]],["M6",[[6,990,1090,"C"]]],["P2/Q2",[[2,1110,1210,"C"]]],["P3/Q3",[[3,1110,1210,"C"]]],["P4/Q4",[[4,1110,1210,"C"]]],["P5/Q5",[[5,1110,1210,"C"]]],["S6",[[6,1170,1270,"C"]]],["V2",[[2,1230,1330,"C"]]],["V3",[[3,1230,1330,"C"]]]],"MAT01199":[["A1",[[2,510,610,"V"],[4,510,610,"V"]]],["A3",[[4,510,610,"V"],[6,510,610,"V"]]],["D1",[[2,930,1030,"V"],[4,930,1030,"V"]]],["F",[[2,1230,1330,"V"],[4,1230,1330,"V"]]]],"MAT01191":[["A1",[[2,570,670,"C"],[4,570,670,"C"]]],["B1",[[2,630,730,"V"],[4,630,730,"V"]]],["C",[[3,810,910,"V"],[5,810,910,"V"]]],["E",[[2,1110,1210,"V"],[4,1110,1210,"V"]]]],"FIS01068":[["U",[[3,630,730,"V"],[6,630,730,"V"]]]],"FIS01225":[["U",[[3,510,610,"V"]]]],"MAT01355":[["A1",[[3,510,610,"V"],[5,510,610,"V"]]],["A3",[[3,570,670,"C"],[5,570,670,"C"]]],["B1/B2",[[3,630,730,"V"],[5,630,730,"V"]]],["C1/C2",[[3,810,910,"V"],[5,810,910,"V"]]],["D1/D2",[[3,930,1030,"V"],[5,930,1030,"V"]]],["E1",[[3,1110,1210,"V"],[5,1110,1210,"V"]]],["E2",[[3,1110,1210,"C"],[5,1110,1210,"C"]]]],"MAT01204":[["F1",[[4,1230,1330,"V"],[6,1230,1330,"V"]]]],"FIS01258":[["A/D/E",[[3,510,610,"V"]]],["B",[[3,930,1030,"V"]]],["C",[[3,1230,1330,"V"]]]],"FIS01257":[["A",[[3,630,730,"V"],[5,630,730,"V"],[6,630,730,"V"]]],["B",[[2,1110,1210,"V"],[4,1110,1210,"V"],[6,1110,1210,"V"]]]],"FIS02010":[["A",[[3,510,610,"V"],[5,510,610,"V"]]],["B",[[3,810,910,"V"],[5,810,910,"V"]]],["C",[[3,1110,1210,"V"],[5,1110,1210,"V"]]]],"MAT01205":[["U",[[2,810,910,"V"],[4,810,910,"V"]]]],"FIS01260":[["A",[[3,630,730,"V"]]],["B",[[3,810,910,"V"]]],["C",[[3,1110,1210,"V"]]]],"FIS01259":[["A",[[2,630,730,"V"],[4,630,730,"V"],[6,630,730,"V"]]],["B",[[2,1110,1210,"V"],[4,1110,1210,"V"],[6,1110,1210,"V"]]]],"MAT01009":[["U",[[2,510,610,"V"],[4,510,610,"V"]]]],"EDU01014":[["A (EAD)",[[2,930,1030,"E"]]],["B/C (EAD)",[[5,1230,1330,"E"]]]]},"even":{"FIS01261":[["A",[[2,510,610,"V"],[4,510,610,"V"],[6,510,610,"V"]]],["B",[[2,1110,1210,"V"],[4,1110,1210,"V"],[6,1110,1210,"V"]]]],"FIS01262":[["A",[[5,930,1030,"V"]]],["B",[[5,1110,1210,"V"]]]],"FIS01070":[["U",[[4,630,730,"V"],[6,630,730,"V"]]]],"FIS01069":[["U",[[3,810,910,"V"],[5,810,910,"V"]]]],"FIS01074":[["U",[[3,1110,1210,"V"],[5,1110,1210,"V"]]]],"FIS01008":[["U",[[3,1110,1210,"V"],[5,1110,1210,"V"]]]],"FIS01264":[["A",[[5,930,1030,"V"]]],["C",[[3,630,730,"V"]]]],"FIS01263":[["A",[[2,630,730,"V"],[4,630,730,"V"],[5,630,730,"V"]]],["B",[[2,1110,1210,"V"],[4,1110,1210,"V"],[6,1110,1210,"V"]]]],"FIS01071":[["U",[[2,1230,1330,"V"],[4,1230,1330,"V"]]]],"FIS01072":[["U",[[3,1230,1330,"V"],[6,1230,1330,"V"]]]],"FIS01056":[["U",[[3,630,730,"V"],[5,630,730,"V"]]]],"FIS01057":[["U",[[4,1230,1330,"V"],[6,1230,1330,"V"]]]],"FIS02004":[["U",[[2,630,730,"V"],[4,630,730,"V"]]]],"FIS01052":[["A",[[4,810,960,"V"]]],["B",[[6,810,960,"V"]]]],"FIS01064":[["U",[[3,510,610,"V"],[5,510,610,"V"]]]],"FIS01063":[["U",[[4,1110,1210,"V"],[6,1110,1210,"V"]]]],"FIS01073":[["U",[[2,510,610,"V"],[4,510,610,"V"]]]],"FIS01075":[["U",[[2,810,910,"V"],[4,810,910,"V"]]]],"FIS01041":[["U",[[3,870,1020,"V"],[5,870,1020,"V"]]]],"FIS01042":[["U",[[4,1110,1260,"V"],[7,570,720,"V"]]]],"FIS01078":[["U",[[2,1110,1310,"V"],[6,1110,1260,"V"]]]],"FIS01079":[["U",[[6,510,710,"V"],[6,810,1010,"V"]]]],"FIS01083":[["U",[[2,1110,1310,"V"],[4,1110,1310,"V"],[7,510,710,"V"]]]],"FIS01033":[["U",[[3,1230,1330,"V"],[5,1230,1330,"V"]]]],"FIS01089":[["U",[[3,1110,1210,"V"],[5,1110,1210,"V"]]]],"FIS01090":[["U",[[3,630,730,"V"],[5,630,730,"V"]]]],"FIS01034":[["U",[[3,1110,1210,"V"],[5,1110,1210,"V"]]]],"FIS01077":[["U",[[3,1230,1330,"V"],[5,1230,1330,"V"]]]],"FIS01076":[["U",[[3,810,1010,"V"]]]],"FIS01062":[["U",[[2,810,910,"V"],[4,810,910,"V"]]]],"FIS02209":[["U",[[2,930,1030,"V"],[4,930,1030,"V"]]]],"EDU01010":[["A",[[2,1110,1210,"C"]]],["B",[[2,1230,1330,"C"]]],["C",[[3,810,910,"C"]]],["D",[[3,1110,1210,"C"]]],["E",[[4,630,730,"C"]]],["F",[[4,1110,1210,"C"]]],["G",[[5,510,610,"C"]]]],"EDU01005":[["A",[[2,870,970,"C"]]],["B",[[2,1110,1210,"C"]]],["C",[[3,1110,1210,"C"]]],["D",[[3,1230,1330,"C"]]],["E",[[5,630,730,"C"]]]],"EDU01004":[["A",[[2,510,610,"C"]]],["B",[[2,1110,1210,"C"]]],["C",[[2,1230,1330,"C"]]],["D",[[3,1230,1330,"C"]]],["E",[[4,630,730,"C"]]],["F",[[4,990,1090,"C"]]],["G",[[4,1110,1210,"C"]]],["H",[[5,630,730,"C"]]]],"EDU01022":[["A",[[2,1110,1210,"C"]]],["B",[[5,1110,1210,"C"]]]],"EDU03024":[["C",[[2,1230,1330,"C"]]]],"EDU02437":[["A",[[3,510,710,"C"]]],["B",[[3,1110,1310,"C"]]],["C",[[5,510,710,"C"]]],["D",[[5,810,1010,"C"]]],["E",[[5,1110,1310,"C"]]]],"EDU01013":[["A",[[2,1110,1210,"C"]]],["C",[[2,1230,1330,"C"]]],["D",[[3,510,610,"C"]]],["E",[[3,630,730,"C"]]],["F",[[3,810,910,"C"]]],["G",[[3,1110,1210,"C"]]],["I",[[4,630,730,"C"]]],["J",[[4,870,970,"C"]]],["K",[[5,630,730,"C"]]]],"EDU03071":[["A3",[[3,510,610,"C"]]],["A4",[[4,510,610,"C"]]],["A5",[[5,510,610,"C"]]],["A6",[[6,510,610,"C"]]],["D2",[[2,630,730,"C"]]],["D3",[[3,630,730,"C"]]],["D4",[[4,630,730,"C"]]],["D5",[[5,630,730,"C"]]],["D6/E6/F6",[[6,630,730,"C"]]],["G2",[[2,810,910,"C"]]],["G4",[[4,810,910,"C"]]],["G5",[[5,810,910,"C"]]],["G6",[[6,810,910,"C"]]],["M2",[[2,990,1090,"C"]]],["M3",[[3,990,1090,"C"]]],["M4/N4",[[4,990,1090,"C"]]],["M5",[[5,990,1090,"C"]]],["M6",[[6,990,1090,"C"]]],["P2/Q2",[[2,1110,1210,"C"]]],["P3/Q3",[[3,1110,1210,"C"]]],["Q4",[[4,1110,1210,"C"]]],["P5",[[5,1110,1210,"C"]]],["S6",[[6,1170,1270,"C"]]],["V2",[[2,1230,1330,"C"]]],["V3",[[3,1230,1330,"C"]]]],"MAT01199":[["B",[[3,630,730,"V"],[5,630,730,"V"]]],["noite",[[2,1110,1210,"V"],[4,1110,1210,"V"]]]],"MAT01191":[["B1",[[2,570,670,"C"],[4,570,670,"C"]]],["B2",[[3,630,730,"V"],[5,630,730,"V"]]],["F1",[[2,1230,1330,"V"],[4,1230,1330,"V"]]]],"FIS01068":[["U",[[5,1230,1330,"V"],[6,1110,1210,"V"]]]],"FIS01225":[["U",[[5,1110,1210,"V"]]]],"MAT01355":[["A1",[[3,510,610,"V"],[5,510,610,"V"]]],["A3",[[3,570,670,"C"],[5,570,670,"C"]]],["B1/B2",[[3,630,730,"V"],[5,630,730,"V"]]],["C1/C2",[[3,810,910,"V"],[5,810,910,"V"]]],["D1/D2",[[3,930,1030,"V"],[5,930,1030,"V"]]],["E1",[[3,1110,1210,"V"],[5,1110,1210,"V"]]],["E2",[[3,1110,1210,"C"],[5,1110,1210,"C"]]]],"MAT01204":[["B1/B2",[[2,630,730,"V"],[4,630,730,"V"]]],["noite",[[2,1110,1210,"V"],[4,1110,1210,"V"]]]],"FIS01258":[["A/D",[[3,510,610,"V"]]],["B",[[3,810,910,"V"]]],["C",[[5,1110,1210,"V"]]]],"FIS01257":[["A",[[2,510,610,"V"],[4,510,610,"V"],[5,510,610,"V"]]],["B",[[2,1110,1210,"V"],[4,1110,1210,"V"],[6,1110,1210,"V"]]]],"FIS02010":[["A",[[3,630,730,"V"],[5,630,730,"V"]]],["B",[[3,810,910,"V"],[5,810,910,"V"]]],["C",[[2,1230,1330,"V"],[4,1230,1330,"V"]]]],"MAT01205":[["U",[[2,1110,1210,"V"],[4,1110,1210,"V"]]]],"FIS01260":[["A",[[3,510,610,"V"]]],["C",[[6,1230,1330,"V"]]]],"FIS01259":[["A",[[2,510,610,"V"],[4,510,610,"V"],[5,510,610,"V"]]],["B",[[3,1110,1210,"V"],[5,1110,1210,"V"],[6,1110,1210,"V"]]]],"MAT01009":[["U",[[3,1230,1330,"V"],[5,1230,1330,"V"]]]],"EDU01014":[["A (EAD)",[[2,930,1030,"E"]]],["B (EAD)",[[5,1230,1330,"E"]]],["C (EAD)",[[5,1110,1210,"E"]]]]}};
+const CURTO = {MAT01199:'Cálculo A',EDU01010:'Filosofia',FIS01068:'Intro Física',EDU01005:'Sociologia',FIS01225:'Tendências',MAT01191:'Vetores',
+ MAT01355:'Álgebra Linear',MAT01204:'Cálculo B',EDU02437:'Docência',FIS01258:'Exp I',FIS01257:'Física Geral I',FIS01062:'Pol. Públicas',
+ MAT01205:'Cálculo C',FIS01260:'Exp II',FIS01259:'Física Geral II',FIS02010:'Astronomia',EDU01013:'Intervenção',EDU03071:'Libras',MAT01009:'Métodos',
+ FIS01262:'Exp III',FIS01261:'Física Geral III',EDU01004:'Hist. Educação',FIS01070:'Mecânica',FIS01069:'Mét. Comput.',EDU01022:'Psic. Instit.',
+ FIS01008:'Eletrônica',FIS01264:'Exp IV',FIS01263:'Física Geral IV',FIS01071:'Lab. Didático',EDU03024:'Org. Escola',FIS01074:'Termoestat.',
+ FIS01072:'Transp. I',FIS01056:'Séc. XX-A',FIS02004:'Ens. Astronomia',FIS01052:'Lab. Moderna',FIS01064:'Metodol. I',FIS01073:'Transp. II',
+ FIS01041:'Unidades I',FIS01057:'Séc. XX-B',FIS01078:'Estágio I',FIS01033:'Hist. Física',FIS01063:'Metodol. II',FIS01089:'TSE I',FIS01042:'Unidades II',
+ FIS01079:'Estágio II',FIS01076:'Explorando',FIS02209:'Hist. Astronomia',FIS01090:'TSE II',FIS01075:'Transp. III',FIS01083:'Estágio III',
+ FIS01034:'Pesquisa Ens.',EDU01014:'Psic. Adolesc.',FIS01077:'Teoria EM',TCC:'TCC'};
+const DIA = ['','','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const SEMN = {odd:'1º semestre (horários de 2026/1)',even:'2º semestre (horários de 2026/2)'};
+
+let st = {}, G = {atual:{sem:'odd',place:{},b:{}}, plano:{sem:'even',place:{},b:{}}}, pinOpen = false;
+let mostrarDisp = true, auto = {};
+let filtro = 'todas', plan = false, docRef = null, carregado = false, sel = {atual:null, plano:null};
+const $ = id => document.getElementById(id);
+const esc = v => String(v).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const s = cod => st[cod] || 'nao';
+const cor = cod => { const h = cod.startsWith('FIS02')?255:cod.startsWith('FIS')||cod==='TCC'?192:cod.startsWith('MAT')?24:338; return `--h:${h};--l:38%`; };
+const TRAVA = new Set(C.flatMap(c=>c.pre));
+const liberaQuais = cod => C.filter(c=>c.pre.includes(cod)).map(c=>CURTO[c.cod]);
+const hm = m => `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+
+/* ---------- checklist ---------- */
+function base(comPlano){ return new Set(C.filter(c => s(c.cod)==='feita' || (comPlano && s(c.cod)==='curs')).map(c=>c.cod)); }
+function cred(set){ let t=0; set.forEach(k=>t+=BY[k].cr); return t; }
+function liberadas(set){ const cr=cred(set); return C.filter(c=>!set.has(c.cod) && s(c.cod)!=='feita' && (plan || s(c.cod)!=='curs') && c.pre.every(p=>set.has(p)) && cr>=c.min).map(c=>c.cod); }
+function proximas(){ const set=base(true), cr=cred(set); return C.filter(c=>s(c.cod)==='nao' && c.pre.every(p=>set.has(p)) && cr>=c.min).map(c=>c.cod); }
+function falta(c,set){ const f=c.pre.filter(p=>!set.has(p)).map(p=>BY[p].nome); const cr=cred(set); if(c.min && cr<c.min) f.push(`${c.min} créditos (tem ${cr})`); return f; }
+function estado(c,set,disp){ const v=s(c.cod); if(v==='feita') return 'feita'; if(v==='curs') return plan?(disp.has(c.cod)?'disp':'curs'):'curs'; return disp.has(c.cod)?'disp':'bloq'; }
+
+function renderChecklist(){
+  const b=base(plan), disp=new Set(liberadas(b)), feitos=cred(base(false));
+  const curs=C.filter(c=>s(c.cod)==='curs').reduce((a,c)=>a+c.cr,0);
+  $('sFeitos').textContent=feitos; $('sCurs').textContent=curs;
+  $('barF').style.width=(feitos/212*100)+'%'; $('barC').style.width=(curs/212*100)+'%';
+  $('sFalta').textContent=C.filter(c=>s(c.cod)!=='feita').length;
+  const agora=new Set(liberadas(base(false)));
+  $('sDisp').textContent=[...agora].filter(k=>s(k)==='nao').length;
+  const nd=C.filter(c=>disp.has(c.cod) && s(c.cod)==='nao');
+  $('nextTitle').textContent=plan?'No próximo semestre você poderá cursar':'Você pode cursar agora';
+  $('nextHint').textContent=plan?'Considerando que você passe em todas as que está cursando. As destacadas são novas.':'Disciplinas com todos os pré-requisitos cumpridos. Toque em uma para ir até ela.';
+  $('nextList').innerHTML=nd.length?nd.map(c=>`<button class="chip${plan&&!agora.has(c.cod)?' new':''}" style="${cor(c.cod)}" data-go="${c.cod}">${esc(c.nome)} <small>${c.cr} cr · etapa ${c.et}</small></button>`).join(''):'<span class="empty">Nenhuma no momento.</span>';
+  const q=$('busca').value.trim().toLowerCase(); let html='';
+  for(let e=1;e<=9;e++){
+    const itens=C.filter(c=>c.et===e).filter(c=>{ const k=estado(c,b,disp); if(q && !(c.nome.toLowerCase().includes(q)||c.cod.toLowerCase().includes(q))) return false; return filtro==='todas'||filtro===k; });
+    if(!itens.length) continue;
+    const tot=C.filter(c=>c.et===e), ok=tot.filter(c=>s(c.cod)==='feita').length;
+    html+=`<section class="etapa"><h3>Etapa ${e} <span>${ok} de ${tot.length} feitas</span></h3>`+itens.map(c=>{
+      const k=estado(c,b,disp), v=s(c.cod);
+      const tag=k==='feita'?'<span class="tag f">feita</span>':k==='curs'?'<span class="tag c">cursando</span>':k==='disp'?'<span class="tag d">pode cursar</span>':'';
+      const pre=c.pre.map(p=>`<em class="${b.has(p)?'ok':''}">${b.has(p)?'✓ ':''}${esc(BY[p].nome)}</em>`).join('')+(c.min?`<em class="${cred(b)>=c.min?'ok':''}">${cred(b)>=c.min?'✓ ':''}${c.min} créditos obrigatórios</em>`:'');
+      const fl=k==='bloq'?`<div class="meta">Falta: ${esc(falta(c,b).join(', '))}</div>`:'';
+      return `<div class="row ${k}" style="${cor(c.cod)}" id="r-${c.cod}"><div><div class="nm">${esc(c.nome)}${tag}</div><div class="meta">${c.cod} · ${c.cr} créditos</div>${pre?`<div class="pre">${pre}</div>`:''}${fl}</div>
+        <div class="seg" role="group" aria-label="Situação de ${esc(c.nome)}">${[['nao','A fazer'],['curs','Cursando'],['feita','Feita']].map(([sv,l])=>`<button data-c="${c.cod}" data-s="${sv}" aria-pressed="${v===sv}">${l}</button>`).join('')}</div></div>`;
+    }).join('')+'</section>';
+  }
+  $('lista').innerHTML=html||'<p class="empty">Nenhuma disciplina neste filtro.</p>';
+}
+
+/* ---------- grade ---------- */
+const T0=450, T1=1330;
+const turmas = (sem,cod) => H[sem][cod] || [];
+const encontros = (sem,cod,t) => (turmas(sem,cod).find(x=>x[0]===t)||[,[]])[1];
+function choque(a,b){
+  if(a[0]!==b[0]) return false;
+  if(!(b[1]>=a[2] || a[1]>=b[2])) return 'o';
+  const g=(a[3]!==b[3] && a[3]!=='E' && b[3]!=='E')?60:0;
+  return (b[1]>=a[2]+g || a[1]>=b[2]+g) ? false : 'c';
+}
+function conflitos(g,cod,t){
+  const ms=encontros(G[g].sem,cod,t), out={};
+  for(const [c,tt] of Object.entries(G[g].place)){ if(c===cod) continue;
+    for(const m of encontros(G[g].sem,c,tt)) for(const n of ms){ const k=choque(m,n); if(k && out[c]!=='o') out[c]=k; } }
+  return Object.entries(out).map(([c,tipo])=>({c,tipo}));
+}
+const txtConf = cf => cf.map(x=>CURTO[x.c]+(x.tipo==='c'?' (sem tempo para trocar de campus)':'')).join(', ');
+function pool(g){
+  const lista = g==='atual'
+    ? C.filter(c=>s(c.cod)==='curs').map(c=>c.cod).concat(mostrarDisp ? liberadas(base(false)).filter(k=>s(k)==='nao') : [])
+    : proximas();
+  return lista.filter(k=>k!=='TCC' && !(k in G[g].place));
+}
+function placeOk(g){ return Object.entries(G[g].place).filter(([c,t])=>encontros(G[g].sem,c,t).length); }
+function resumo(g){
+  const pl=placeOk(g), dias={};
+  let cr=0;
+  for(const [c,t] of pl){ cr+=BY[c].cr; for(const m of encontros(G[g].sem,c,t)){ if(m[3]==='E') continue; (dias[m[0]]??=[]).push(m); } }
+  let min=0; const ds=Object.keys(dias).map(Number).sort();
+  for(const [c,t] of pl) for(const m of encontros(G[g].sem,c,t)) min+=m[2]-m[1];
+  return {cr, ds, horas:Math.floor(min/60)+'h'+(min%60?String(min%60).padStart(2,'0'):''), n:pl.length};
+}
+
+function renderGrade(g){
+  const box=document.querySelector(`[data-gr="${g}"]`); if(!box) return;
+  const sem=G[g].sem, P=pool(g), selc=sel[g];
+  const inPin = !!box.closest('#pin');
+  const k = g==='atual' && inPin ? 0.28 : 0.62;
+  const opSel = `<select class="semsel" data-sem="atual" aria-label="Horários da grade atual">${Object.entries(SEMN).map(([v,l])=>`<option value="${v}"${v===sem?' selected':''}>${l}</option>`).join('')}</select>`;
+  const head = g==='atual'
+    ? (!inPin ? `<div class="ghead"><h2>Grade deste semestre</h2>${opSel}<p>Monte a grade arrastando os balões para a tabela, ou tocando neles para escolher a turma. Os tracejados são disciplinas que você pode cursar: ao encaixar uma, ela passa a contar como cursando.</p><label class="tg"><input type="checkbox" id="togDisp"${mostrarDisp?' checked':''}><span></span>Mostrar as que posso cursar</label></div>` : `<div class="ghead"><select class="semsel" data-sem="atual" aria-label="Horários da grade atual">${Object.entries(SEMN).map(([v,l])=>`<option value="${v}"${v===sem?' selected':''}>${l}</option>`).join('')}</select></div>`)
+    : `<div class="ghead"><h2>Simular o próximo semestre</h2><select class="semsel" data-sem="plano" aria-label="Horários do planejamento">${Object.entries(SEMN).map(([v,l])=>`<option value="${v}"${v===sem?' selected':''}>${l}</option>`).join('')}</select><p>Os balões são as disciplinas que você poderá cursar. Arraste um para a tabela, ou toque nele para ver as turmas.</p></div>`;
+  const tray = `<div class="tray" data-tray="${g}">${P.length?P.map((c,i)=>{
+      const ts=turmas(sem,c), fit=ts.some(([t])=>!conflitos(g,c,t).length);
+      return `<button class="bal${fit?'':' nofit'}${TRAVA.has(c)?' trava':''}${g==='atual'&&s(c)==='nao'?' pode':''}" style="${cor(c)};--i:${i}" data-g="${g}" data-b="${c}" aria-pressed="${selc===c}" title="${esc(BY[c].nome)}">${esc(CURTO[c])}<small>${BY[c].cr} cr${ts.length?'':' · sem turma'}</small></button>`;
+    }).join(''):(g==='atual'?'':'<span class="empty">Nenhuma disciplina disponível para planejar.</span>')}</div>`;
+  // blocos
+  const blocos={}, push=(d,h)=>(blocos[d]??=[]).push(h);
+  for(const [c,t] of Object.entries(G[g].place)) for(const m of encontros(sem,c,t))
+    push(m[0],`<button class="blk${selc===c?' on':''}${TRAVA.has(c)?' trava':''}" style="${cor(c)};top:${(m[1]-T0)*k}px;height:${(m[2]-m[1])*k}px" data-g="${g}" data-blk="${c}" aria-label="${esc(BY[c].nome)}, turma ${esc(t)}">${esc(CURTO[c])}<small>${esc(t)}${m[3]==='C'?' · Centro':m[3]==='E'?'':' '}</small></button>`);
+  for(const [c,t] of Object.entries(G[g].b)){ if(!G[g].place[c] || c===selc) continue;
+    for(const m of encontros(sem,c,t)) push(m[0],`<button class="bb" style="${cor(c)};top:${(m[1]-T0)*k}px;height:${(m[2]-m[1])*k}px" data-g="${g}" data-blk="${c}" aria-label="Plano B de ${esc(BY[c].nome)}: turma ${esc(t)}">B · ${esc(CURTO[c])}</button>`); }
+  const trocas=[];
+  for(let d=2; d<=7; d++){
+    const ms=Object.entries(G[g].place).flatMap(([c,t])=>encontros(sem,c,t)).filter(m=>m[0]===d && m[3]!=='E').sort((a,b)=>a[1]-b[1]);
+    for(let i=1;i<ms.length;i++) if(ms[i][3]!==ms[i-1][3]){
+      const ga=ms[i-1][2], gb=ms[i][1], min=gb-ga;
+      trocas.push(DIA[d]);
+      push(d,`<div class="trc" style="top:${(ga-T0)*k}px;height:${Math.max(min*k,12)}px"><span>${ms[i-1][3]==='V'?'Vale → Centro':'Centro → Vale'} · ${Math.floor(min/60)}h${min%60?String(min%60).padStart(2,'0'):''}</span></div>`);
+    }
+  }
+  if(selc) for(const [t,ms] of turmas(sem,selc)){ if(G[g].place[selc]===t) continue;
+    const bad=conflitos(g,selc,t).length>0;
+    for(const m of ms) push(m[0],`<button class="gh${bad?' bad':''}" style="top:${(m[1]-T0)*k}px;height:${(m[2]-m[1])*k}px" data-g="${g}" data-gh="${esc(t)}">${esc(t)}${m[3]==='C'?' · Centro':''}</button>`); }
+  const dias=[2,3,4,5,6].concat(blocos[7]?[7]:[]);
+  const alt=(T1-T0)*k;
+  let grid=`<div class="gwrap"><div class="grid" style="--n:${dias.length};--k:${k}"><div></div>${dias.map(d=>`<div class="dh">${DIA[d]}</div>`).join('')}`;
+  grid+=`<div class="axis" style="height:${alt}px">${Array.from({length:15},(_,i)=>8+i).map(h=>`<span style="top:${(h*60-T0)*k}px">${h}h</span>`).join('')}</div>`;
+  grid+=dias.map(d=>`<div class="col" style="height:${alt}px">${(blocos[d]||[]).join('')}</div>`).join('')+'</div></div>';
+  const legend0 = `<div class="legend"><span><i style="background:hsl(192 55% 38%)"></i>Física</span><span><i style="background:hsl(24 55% 38%)"></i>Matemática</span><span><i style="background:hsl(338 55% 38%)"></i>Educação</span><span><i style="background:hsl(255 55% 38%)"></i>Astronomia</span><span><i style="background:#d9c2ff"></i>faixa lilás: libera outras disciplinas</span><span>balão apagado: não encaixa na grade</span><span>pontilhado: plano B</span></div>`;
+  const legend = selc ? `<div class="legend"><span><i style="background:var(--teal)"></i>encaixa</span><span><i style="background:var(--claret)"></i>choca com outra</span><span>Toque numa turma tracejada ou solte o balão sobre ela.</span></div>` : '';
+  // barra de seleção
+  let sb='';
+  if(selc){
+    const ts=turmas(sem,selc), atualT=G[g].place[selc];
+    const lib=liberaQuais(selc), bT=G[g].b[selc];
+    sb=`<div class="selb"><h3>${esc(BY[selc].nome)} · ${BY[selc].cr} cr</h3>${lib.length?`<p class="libera">Pré-requisito de: ${esc(lib.join(', '))}</p>`:''}${ts.length?`<div class="opts">${ts.map(([t,ms])=>{
+      const cf=conflitos(g,selc,t), cur=atualT===t;
+      const quando=ms.map(m=>`${DIA[m[0]]} ${hm(m[1])}–${hm(m[2])}${m[3]==='C'?' (Centro)':m[3]==='E'?' (EAD)':''}`).join(', ');
+      return `<div class="optw"><button class="opt${cf.length?' bad':''}${cur?' cur':''}" data-g="${g}" data-pt="${esc(t)}"><span><b>${esc(t)}</b> · ${quando}</span><em>${cur?'na grade':cf.length?'choca com '+esc(txtConf(cf)):'encaixa'}</em></button>${!cur?`<button class="bbtn${G[g].b[selc]===t?' on':''}" data-g="${g}" data-pb="${esc(t)}" aria-pressed="${G[g].b[selc]===t}">${G[g].b[selc]===t?'Plano B ✓':'Plano B'}</button>`:''}</div>`;
+    }).join('')}</div>`:'<p class="empty">Sem turma nos horários de referência deste semestre.</p>'}
+    <div class="acts">${atualT&&bT?`<button class="act p" data-g="${g}" data-sw="${selc}">Trocar pelo plano B (${esc(bT)})</button>`:''}${atualT?`<button class="act" data-g="${g}" data-rm="${selc}">Tirar da grade</button>`:''}<button class="act" data-g="${g}" data-x="1">Fechar</button></div></div>`;
+  }
+  const r=resumo(g);
+  const stats=`<div class="gst"><span><b>${r.cr}</b> créditos</span><span><b>${r.ds.length}</b> ${r.ds.length===1?'dia':'dias'} com aula presencial${r.ds.length?' ('+r.ds.map(d=>DIA[d]).join(', ')+')':''}</span><span><b>${r.horas}</b> de aula por semana</span>${trocas.length?`<span><b>${trocas.length}</b> ${trocas.length===1?'troca':'trocas'} de campus (${trocas.join(', ')})</span>`:''}</div>`;
+  const dt = G.atual.datas || {};
+  const fimA = g==='atual' && r.n ? `<div class="acts"><button class="act p" id="btnImg">Exportar como imagem</button></div>
+    <div class="agenda"><h3>Adicionar à agenda</h3><p>Informe o início e o fim das aulas do semestre (veja o calendário acadêmico da UFRGS). As aulas viram eventos semanais na sua agenda.</p>
+    <div class="dts"><label>Início das aulas<input type="date" id="semIni" value="${esc(dt.ini||'')}"></label><label>Fim das aulas<input type="date" id="semFim" value="${esc(dt.fim||'')}"></label></div>
+    <button class="act p" id="btnIcs">Baixar arquivo da agenda (.ics)</button></div>` : '';
+  const fim = g==='atual' ? fimA : g==='plano' && r.n ? `<div class="acts"><button class="act p" id="btnComecar">Começar este semestre</button><button class="act" id="btnLimpar">Limpar planejamento</button></div>` : '';
+  const vazio = g==='atual' && !r.n && !P.length ? (mostrarDisp ? '<p class="empty">Nenhuma disciplina disponível para encaixar agora.</p>' : '<p class="empty">Nenhuma disciplina marcada como cursando. Ligue “Mostrar as que posso cursar” para escolher entre as liberadas, ou marque no checklist.</p>') : '';
+  box.innerHTML = head + (P.length||g==='plano'?tray:'') + vazio + (g==='plano'||!inPin?legend0:'') + legend + grid + sb + (g==='plano'||!inPin?stats:'') + fim;
+}
+
+function renderAll(){ renderChecklist(); renderGrade('atual'); renderGrade('plano'); }
+
+function colocar(g,cod,t){
+  const cf=conflitos(g,cod,t);
+  if(cf.length){ toast(`A turma ${t} de ${CURTO[cod]} choca com ${txtConf(cf)}.`); return; }
+  if(G[g].b[cod]===t) delete G[g].b[cod];
+  if(g==='atual' && s(cod)==='nao'){ st[cod]='curs'; auto[cod]=true; delete G.plano.place[cod]; delete G.plano.b[cod]; toast(`${CURTO[cod]} agora conta como cursando.`); }
+  G[g].place[cod]=t; sel[g]=null; renderAll(); salvar();
+}
+
+/* ---------- exportar imagem ---------- */
+function desenharGrade(){
+  const sem=G.atual.sem, pl=Object.entries(G.atual.place).filter(([c,t])=>encontros(sem,c,t).length);
+  const ms=pl.flatMap(([c,t])=>encontros(sem,c,t).map(m=>({c,t,m})));
+  const dias=[2,3,4,5,6].concat(ms.some(x=>x.m[0]===7)?[7]:[]);
+  const ini=Math.floor(Math.min(...ms.map(x=>x.m[1]))/60)*60, fim=Math.ceil(Math.max(...ms.map(x=>x.m[2]))/60)*60;
+  const W=1200, ax=70, top=150, colW=(W-ax-30)/dias.length, k=1.35, gh=(fim-ini)*k;
+  const lista=pl.map(([c,t])=>c);
+  const H2=top+gh+60+lista.length*34+40, S=2;
+  const cv=document.createElement('canvas'); cv.width=W*S; cv.height=H2*S;
+  const x=cv.getContext('2d'); x.scale(S,S);
+  const font=(w,px)=>`${w} ${px}px "Libre Franklin", system-ui, sans-serif`;
+  x.fillStyle='#ffe3dc'; x.fillRect(0,0,W,H2);
+  const r=resumo('atual');
+  x.fillStyle='#1a1817'; x.font=font(800,40); x.fillText('Grade do semestre',30,62);
+  x.textAlign='right'; x.font=font(800,24); x.fillStyle='#990f3d'; x.fillText('Momentum',W-30,58); x.textAlign='left';
+  x.font=font(400,22); x.fillStyle='#6e625e';
+  x.fillText(`${r.cr} créditos · ${r.ds.map(d=>DIA[d]).join(', ')} · ${r.horas} de aula por semana · ${SEMN[sem]}`,30,100);
+  x.fillStyle='#ffffff'; x.beginPath(); x.roundRect(20,top-40,W-40,gh+60,14); x.fill();
+  x.font=font(600,20); x.fillStyle='#6e625e'; x.textAlign='center';
+  dias.forEach((d,i)=>x.fillText(DIA[d],ax+colW*i+colW/2,top-12));
+  x.textAlign='right'; x.font=font(400,16);
+  for(let h=ini; h<=fim; h+=60){ const y=top+(h-ini)*k; x.fillStyle='#6e625e'; x.fillText(`${h/60}h`,ax-10,y+5); x.fillStyle='#efc9bf'; x.fillRect(ax,y,W-ax-30,1); }
+  dias.forEach((d,i)=>{ x.fillStyle='#efc9bf'; x.fillRect(ax+colW*i,top,1,gh); });
+  x.textAlign='left';
+  const corHex=c=>{ const h=c.startsWith('FIS02')?255:c.startsWith('FIS')?192:c.startsWith('MAT')?24:338; return `hsl(${h} 52% 38%)`; };
+  for(const {c,t,m} of ms){
+    const i=dias.indexOf(m[0]), bx=ax+colW*i+4, by=top+(m[1]-ini)*k+2, bw=colW-8, bh=(m[2]-m[1])*k-4;
+    x.fillStyle=corHex(c); x.beginPath(); x.roundRect(bx,by,bw,bh,8); x.fill();
+    x.fillStyle='#fff'; x.font=font(700,19); x.fillText(CURTO[c],bx+10,by+28,bw-16);
+    x.font=font(400,16); x.fillText(`${t}${m[3]==='C'?' · Centro':m[3]==='E'?' · EAD':''}`,bx+10,by+50,bw-16);
+    x.fillText(`${hm(m[1])}–${hm(m[2])}`,bx+10,by+70,bw-16);
+  }
+  let y=top+gh+70;
+  for(const c of lista){
+    const t=G.atual.place[c], q=encontros(sem,c,t).map(m=>`${DIA[m[0]]} ${hm(m[1])}`).join(', ');
+    x.fillStyle=corHex(c); x.beginPath(); x.roundRect(30,y-18,18,18,4); x.fill();
+    x.fillStyle='#1a1817'; x.font=font(600,19); x.fillText(`${BY[c].nome}`,58,y-2,760);
+    x.fillStyle='#6e625e'; x.font=font(400,17); x.fillText(`${c} · turma ${t} · ${q}`,820,y-2,360);
+    y+=34;
+  }
+  return cv;
+}
+async function baixar(nome, blob, texto){
+  let dl=null; try{ dl=await window.claude?.use?.('downloads'); }catch(e){}
+  if(dl){
+    try{ await dl.save({filename:nome, data:blob}); toast('Arquivo salvo.'); return true; }
+    catch(e){ if(e && e.code==='declined') return true; }
+  }
+  if(!window.claude){
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=nome; document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },2000); return true;
+  }
+  if(texto!=null){ $('txtMsg').textContent=`Não deu para baixar o arquivo aqui. Copie o conteúdo e salve num arquivo chamado ${nome}.`; $('txtOut').value=texto; $('txtDlg').classList.add('on'); return true; }
+  return false;
+}
+const pad2=n=>String(n).padStart(2,'0');
+function gerarIcs(){
+  const {ini,fim}=G.atual.datas||{};
+  if(!ini || !fim){ toast('Preencha as datas de início e fim das aulas.'); return null; }
+  const [y1,m1,d1]=ini.split('-').map(Number), [y2,m2,d2]=fim.split('-').map(Number);
+  const inicio=new Date(y1,m1-1,d1), final=new Date(y2,m2-1,d2);
+  if(final<inicio){ toast('A data de fim é anterior à de início.'); return null; }
+  const until=new Date(Date.UTC(y2,m2-1,d2,26,59,59));
+  const z=d=>`${d.getUTCFullYear()}${pad2(d.getUTCMonth()+1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}${pad2(d.getUTCSeconds())}Z`;
+  const loc=(d,m)=>`${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}T${pad2(Math.floor(m/60))}${pad2(m%60)}00`;
+  const tx=v=>String(v).replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Momentum//Licenciatura em Fisica//PT-BR','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VTIMEZONE','TZID:America/Sao_Paulo','BEGIN:STANDARD','DTSTART:19700101T000000','TZOFFSETFROM:-0300','TZOFFSETTO:-0300','TZNAME:-03','END:STANDARD','END:VTIMEZONE'];
+  const agora=z(new Date()); let n=0;
+  for(const [c,t] of Object.entries(G.atual.place)) for(const m of encontros(G.atual.sem,c,t)){
+    const d=new Date(inicio); while(d.getDay()!==m[0]-1) d.setDate(d.getDate()+1);
+    if(d>final) continue;
+    const lugar=m[3]==='C'?'UFRGS - Campus Centro':m[3]==='E'?'Ensino a distância':'UFRGS - Campus do Vale';
+    L.push('BEGIN:VEVENT',`UID:${c}-${t.replace(/[^A-Za-z0-9]/g,'')}-${m[0]}-${m[1]}-${ini}@momentum`,`DTSTAMP:${agora}`,
+      `DTSTART;TZID=America/Sao_Paulo:${loc(d,m[1])}`,`DTEND;TZID=America/Sao_Paulo:${loc(d,m[2])}`,`RRULE:FREQ=WEEKLY;UNTIL=${z(until)}`,
+      `SUMMARY:${tx(BY[c].nome)}`,`LOCATION:${tx(lugar)}`,`DESCRIPTION:${tx(`${c} · turma ${t}`)}`,'END:VEVENT'); n++;
+  }
+  L.push('END:VCALENDAR');
+  return n ? L.join('\r\n')+'\r\n' : null;
+}
+async function exportarImagem(){
+  const cv=desenharGrade();
+  const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  if(!blob){ toast('Não consegui gerar a imagem.'); return; }
+  let dl=null; try{ dl=await window.claude?.use?.('downloads'); }catch(e){}
+  if(dl){
+    try{ await dl.save({filename:'momentum-grade.png', data:blob}); toast('Imagem salva.'); return; }
+    catch(e){ if(e && e.code==='declined') return; }
+  }
+  const img=$('imgOut'); if(img.dataset.u) URL.revokeObjectURL(img.dataset.u);
+  const u=URL.createObjectURL(blob); img.src=u; img.dataset.u=u; $('imgDlg').classList.add('on');
+}
+
+/* ---------- arrastar ---------- */
+let drag=null;
+document.addEventListener('pointerdown', e=>{
+  const b=e.target.closest('.bal'); if(!b) return;
+  drag={g:b.dataset.g, cod:b.dataset.b, x:e.clientX, y:e.clientY, moved:false, clone:null, hov:null, src:b};
+});
+document.addEventListener('pointermove', e=>{
+  if(!drag) return;
+  if(!drag.moved && Math.hypot(e.clientX-drag.x, e.clientY-drag.y) < 7) return;
+  e.preventDefault();
+  if(!drag.moved){
+    drag.moved=true;
+    if(sel[drag.g]!==drag.cod){ sel[drag.g]=drag.cod; renderGrade(drag.g); }
+    const c=drag.src.cloneNode(true); c.classList.add('clone'); document.body.appendChild(c); drag.clone=c;
+    rolar();
+  }
+  drag.cy=e.clientY;
+  drag.clone.style.left=e.clientX+'px'; drag.clone.style.top=e.clientY+'px';
+  const el=document.elementFromPoint(e.clientX,e.clientY), gh=el && el.closest(`.gh[data-g="${drag.g}"]`);
+  if(drag.hov && drag.hov!==gh) document.querySelectorAll(`.gh[data-g="${drag.g}"]`).forEach(x=>x.classList.remove('hov'));
+  if(gh){ document.querySelectorAll(`.gh[data-g="${drag.g}"][data-gh="${CSS.escape(gh.dataset.gh)}"]`).forEach(x=>x.classList.add('hov')); }
+  drag.hov=gh;
+}, {passive:false});
+function rolar(){
+  if(!drag || !drag.moved) return;
+  const y=drag.cy, h=innerHeight, top=0;
+  if(y!=null){ if(y>h-70) scrollBy(0,14); else if(y<top+50) scrollBy(0,-14); }
+  requestAnimationFrame(rolar);
+}
+function fimDrag(e){
+  if(!drag) return;
+  const d=drag; drag=null;
+  if(d.clone) d.clone.remove();
+  if(d.moved){ if(d.hov) colocar(d.g,d.cod,d.hov.dataset.gh); else renderGrade(d.g); }
+  else { sel[d.g] = sel[d.g]===d.cod ? null : d.cod; renderGrade(d.g); }
+}
+document.addEventListener('pointerup', fimDrag);
+document.addEventListener('pointercancel', e=>{ if(drag){ if(drag.clone) drag.clone.remove(); drag=null; renderAll(); } });
+
+/* ---------- geral ---------- */
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toast.h); toast.h=setTimeout(()=>t.classList.remove('on'),5200); }
+function confirmar(txt,fn){ $('dlgTxt').textContent=txt; $('dlg').classList.add('on'); $('dlgOk').onclick=()=>{ $('dlg').classList.remove('on'); fn(); }; $('dlgNo').onclick=()=>$('dlg').classList.remove('on'); }
+
+function setStatus(cod,v){
+  const antes=new Set(liberadas(base(false)));
+  if(v==='nao') delete st[cod]; else st[cod]=v;
+  delete auto[cod];
+  if(v!=='curs'){ delete G.atual.place[cod]; delete G.atual.b[cod]; }
+  if(v!=='nao'){ delete G.plano.place[cod]; delete G.plano.b[cod]; }
+  const novas=liberadas(base(false)).filter(k=>!antes.has(k) && s(k)==='nao');
+  if(v==='feita') toast(novas.length?'Agora você pode cursar: '+novas.map(k=>BY[k].nome).join(', '):`${BY[cod].nome} marcada como feita.`);
+  if(v==='curs') toast(`${BY[cod].nome} está cursando: encaixe a turma na aba Grade do semestre.`);
+  renderAll(); salvar();
+}
+
+let fila=Promise.resolve(), tmr;
+const pacote=()=>({st, atual:G.atual, plano:G.plano, pinAberto:pinOpen, mostrarDisp, auto});
+function salvar(){
+  try{ localStorage.setItem('fisica-lic-ufrgs', JSON.stringify(pacote())); }catch(e){}
+  if(!docRef || !carregado){ $('save').textContent='Salvo neste navegador.'; return; }
+  clearTimeout(tmr);
+  tmr=setTimeout(()=>{ const snap=JSON.parse(JSON.stringify(pacote()));
+    fila=fila.then(()=>docRef.set({...snap, em:Date.now()})).then(()=>{ $('save').textContent='Salvo na sua conta.'; }).catch(()=>{ $('save').textContent='Não consegui salvar na conta agora; ficou salvo neste navegador.'; });
+  },500);
+}
+function aplicar(o){
+  if(!o || typeof o!=='object') return;
+  const raw = o.st && typeof o.st==='object' ? o.st : (o.atual||o.plano ? {} : o);
+  st = {...raw};
+  for(const g of ['atual','plano']) if(o[g] && typeof o[g]==='object') G[g]={sem:o[g].sem==='even'?'even':'odd', place:{...(o[g].place||{})}, b:{...(o[g].b||{})}, datas:{...(o[g].datas||{})}};
+  if(typeof o.pinAberto==='boolean') pinOpen=o.pinAberto;
+  if(typeof o.mostrarDisp==='boolean') mostrarDisp=o.mostrarDisp;
+  auto = o.auto && typeof o.auto==='object' ? {...o.auto} : {};
+}
+function aba(nome){
+  const t = ['grade','simular'].includes(nome) ? nome : 'checklist';
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected', b.dataset.tab===t));
+  $('v-checklist').hidden = t!=='checklist'; $('v-grade').hidden = t!=='grade'; $('v-simular').hidden = t!=='simular';
+  sel.atual=null; renderGrade('atual');
+}
+
+document.addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  const g=b.dataset.g;
+  if(b.dataset.c) setStatus(b.dataset.c,b.dataset.s);
+  else if(b.dataset.tab){ location.hash=b.dataset.tab; aba(b.dataset.tab); }
+  else if(b.dataset.f){ filtro=b.dataset.f; document.querySelectorAll('.f-btn').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderChecklist(); }
+  else if(b.dataset.go){ if(filtro!=='todas'){ filtro='todas'; document.querySelectorAll('.f-btn').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='todas')); renderChecklist(); }
+    const r=$('r-'+b.dataset.go); if(r){ r.scrollIntoView({behavior:'smooth',block:'center'}); r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); } }
+  else if(b.dataset.gh!==undefined && g){ if(sel[g]) colocar(g,sel[g],b.dataset.gh); }
+  else if(b.dataset.blk && g){ sel[g] = sel[g]===b.dataset.blk ? null : b.dataset.blk; renderGrade(g); }
+  else if(b.dataset.pt!==undefined && g){ if(sel[g]) colocar(g,sel[g],b.dataset.pt); }
+  else if(b.dataset.rm && g){ delete G[g].place[b.dataset.rm]; delete G[g].b[b.dataset.rm];
+    if(g==='atual' && auto[b.dataset.rm]){ delete st[b.dataset.rm]; delete auto[b.dataset.rm]; toast(`${CURTO[b.dataset.rm]} voltou para “a fazer”.`); } sel[g]=null; renderAll(); salvar(); }
+  else if(b.dataset.pb!==undefined && g && sel[g]){ const c=sel[g]; if(G[g].b[c]===b.dataset.pb) delete G[g].b[c]; else G[g].b[c]=b.dataset.pb; renderGrade(g); salvar(); }
+  else if(b.dataset.sw && g){ const c=b.dataset.sw, nb=G[g].b[c], old=G[g].place[c], cf=conflitos(g,c,nb);
+    if(cf.length){ toast(`O plano B (${nb}) choca com ${txtConf(cf)}.`); }
+    else { G[g].place[c]=nb; G[g].b[c]=old; renderAll(); salvar(); toast(`${CURTO[c]} trocada para a turma ${nb}. A ${old} virou o plano B.`); } }
+  else if(b.dataset.x && g){ sel[g]=null; renderGrade(g); }
+  else if(b.id==='btnImg'){ exportarImagem(); }
+  else if(b.id==='btnIcs'){ const t=gerarIcs(); if(t) baixar('momentum-grade.ics', new Blob([t],{type:'text/calendar'}), t); }
+  else if(b.id==='btnExp'){ const t=JSON.stringify({app:'momentum',v:1,...pacote()},null,1); baixar('momentum-progresso.json', new Blob([t],{type:'application/json'}), t); }
+  else if(b.id==='btnImp'){ $('arqImp').click(); }
+  else if(b.id==='txtCopiar'){ navigator.clipboard?.writeText($('txtOut').value).then(()=>toast('Copiado.'),()=>{ $('txtOut').select(); toast('Selecione e copie o texto.'); }); }
+  else if(b.id==='txtFechar'){ $('txtDlg').classList.remove('on'); }
+  else if(b.id==='imgFechar'){ $('imgDlg').classList.remove('on'); }
+  else if(b.id==='btnComecar'){
+    const nomes=Object.keys(G.plano.place).map(c=>CURTO[c]).join(', ');
+    const cursando=C.filter(c=>s(c.cod)==='curs').map(c=>CURTO[c].trim());
+    confirmar(`Começar o semestre com ${nomes}? ${cursando.length?'As que você está cursando agora ('+cursando.join(', ')+') serão marcadas como feitas. Se reprovar em alguma, ajuste no checklist.':''}`, ()=>{
+      C.forEach(c=>{ if(s(c.cod)==='curs') st[c.cod]='feita'; });
+      Object.keys(G.plano.place).forEach(c=>st[c]='curs');
+      G.atual={sem:G.plano.sem, place:{...G.plano.place}, b:{...G.plano.b}}; auto={};
+      G.plano={sem:G.plano.sem==='odd'?'even':'odd', place:{}, b:{}};
+      sel={atual:null,plano:null}; location.hash='grade'; aba('grade'); renderAll(); salvar(); toast('Novo semestre começado. A grade dele está na aba Grade do semestre.');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  }
+  else if(b.id==='btnLimpar'){ confirmar('Tirar todas as disciplinas do planejamento?', ()=>{ G.plano.place={}; G.plano.b={}; sel.plano=null; renderAll(); salvar(); }); }
+});
+document.addEventListener('change', e=>{
+  if(e.target.id==='togDisp'){ mostrarDisp=e.target.checked; sel.atual=null; renderGrade('atual'); salvar(); return; }
+  if(e.target.id==='semIni' || e.target.id==='semFim'){ G.atual.datas={...(G.atual.datas||{}), [e.target.id==='semIni'?'ini':'fim']:e.target.value}; salvar(); return; }
+  if(e.target.id==='arqImp'){ const f=e.target.files?.[0]; e.target.value=''; if(!f) return;
+    f.text().then(txt=>{ let o; try{ o=JSON.parse(txt); }catch(err){ toast('Esse arquivo não é um progresso válido.'); return; }
+      if(!o || typeof o!=='object' || !o.st){ toast('Esse arquivo não é um progresso válido.'); return; }
+      confirmar('Substituir o que está marcado aqui pelo progresso do arquivo?', ()=>{ aplicar(o); renderAll(); salvar(); toast('Progresso importado.'); }); });
+    return; }
+  const g=e.target.dataset?.sem; if(!g) return;
+  G[g].sem=e.target.value;
+  for(const k of ['place','b']) for(const [c,t] of Object.entries(G[g][k])) if(!encontros(G[g].sem,c,t).length) delete G[g][k][c];
+  sel[g]=null; renderAll(); salvar();
+});
+$('plan').addEventListener('change', e=>{ plan=e.target.checked; renderChecklist(); });
+$('busca').addEventListener('input', renderChecklist);
+$('btnReset').onclick=()=>confirmar('Desmarcar todas as disciplinas e limpar as grades? Isso não pode ser desfeito.', ()=>{
+  st={}; G={atual:{sem:'odd',place:{},b:{}},plano:{sem:'even',place:{},b:{}}}; renderAll(); salvar(); });
+addEventListener('hashchange', ()=>aba(location.hash.slice(1)));
+
+try{ aplicar(JSON.parse(localStorage.getItem('fisica-lic-ufrgs')||'{}')); }catch(e){}
+aba(location.hash.slice(1)); renderAll();
+
+(async ()=>{
+  const guard=setTimeout(()=>{ if(!carregado) $('save').textContent='Salvando neste navegador (conta indisponível).'; },10000);
+  try{
+    const db=await window.claude?.use?.('db'), user=await window.claude?.use?.('user');
+    if(!db || !user){ clearTimeout(guard); $('save').textContent='Salvo neste navegador.'; return; }
+    const id=await user.id(); if(!id){ clearTimeout(guard); $('save').textContent='Salvo neste navegador.'; return; }
+    docRef=db.doc('data/users/'+id+'/progresso');
+    const snap=await docRef.get(); clearTimeout(guard);
+    if(snap.exists){ aplicar(snap.data()); try{ localStorage.setItem('fisica-lic-ufrgs', JSON.stringify(pacote())); }catch(e){} }
+    carregado=true;
+    if(!snap.exists && Object.keys(st).length) salvar();
+    $('save').textContent='Seu progresso fica salvo na sua conta.';
+    renderAll();
+  }catch(e){ clearTimeout(guard); $('save').textContent='Salvo neste navegador.'; }
+})();
+}
+</script>
+</body>
+</html>
