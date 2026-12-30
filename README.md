@@ -1,6 +1,6 @@
 # Momentum
 
-**A ferramenta do quase físico.** Checklist de disciplinas e montador de grade da Licenciatura em Física da UFRGS.
+**A ferramenta do quase físico.** Checklist de disciplinas e montador de grade da Licenciatura em Física da UFRGS. FERRAMENTA NÃO OFICIAL, FEITA POR UM ESTUDANTE.
 
 Acesse: **https://momentum-ufrgs.github.io/**
 
